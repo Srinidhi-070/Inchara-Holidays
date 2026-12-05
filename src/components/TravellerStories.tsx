@@ -11,15 +11,15 @@ export function TravellerStories({ locale }: Props) {
   return (
     <section className="stories-section section bg-[#F6F3EA] bg-kolam-subtle scroll-mt-24" aria-labelledby="stories-title">
       <div className="shell">
-        <div className="max-w-3xl mb-10 sm:mb-12 text-center mx-auto" data-reveal="up">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#9E3D28] uppercase mb-2.5">
+        <div className="max-w-3xl mb-5 sm:mb-10 text-center mx-auto" data-reveal="up">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-widest text-[#9E3D28] uppercase mb-2">
             <span className="w-5 h-px bg-[#D4AF37]" />
             <span>✦</span>
             <span>{isKn ? "ಪ್ರಯಾಣಿಕರ ಅನುಭವಗಳು" : "TRAVELLER REFLECTIONS"}</span>
             <span>✦</span>
             <span className="w-5 h-px bg-[#D4AF37]" />
           </div>
-          <h2 id="stories-title" className={`text-2xl sm:text-3xl lg:text-4xl font-serif-editorial font-bold text-[#162E22] tracking-tight leading-[1.18] ${isKn ? "font-kannada-serif" : ""}`}>
+          <h2 id="stories-title" className={`text-xl sm:text-3xl lg:text-4xl font-serif-editorial font-bold text-[#162E22] tracking-tight leading-[1.18] ${isKn ? "font-kannada-serif" : ""}`}>
             {isKn ? (
               <>
                 ಆತ್ಮೀಯ ಪಯಣದ{" "}
@@ -36,10 +36,13 @@ export function TravellerStories({ locale }: Props) {
               </>
             )}
           </h2>
-          <p className="text-sm sm:text-base text-[#252923]/75 leading-relaxed font-normal mt-3">
+          <p className="text-xs sm:text-base text-[#252923]/75 leading-relaxed font-normal mt-2 sm:mt-3">
             {isKn
               ? "ನಮ್ಮೊಂದಿಗೆ ಪ್ರಯಾಣಿಸಿದ ಅತಿಥಿಗಳ ಮನದಾಳದ ನುಡಿಗಳು ಮತ್ತು ಮಲೆನಾಡು ಆತಿಥ್ಯದ ನೆನಪುಗಳು."
               : "Unhurried journeys, personalized pacing, and authentic South Indian hospitality remembered with warmth."}
+          </p>
+          <p className="sm:hidden text-[10px] font-semibold uppercase tracking-widest text-[#9E3D28]/80 mt-2">
+            {isKn ? "← ಅನುಭವಗಳನ್ನು ಓದಲು ಸರಿಸಿ →" : "← Swipe traveller stories →"}
           </p>
         </div>
 

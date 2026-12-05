@@ -24,7 +24,7 @@ export const TravelLogisticsAssistance: React.FC<TravelLogisticsAssistanceProps>
   const kn = language === 'kn';
 
   return (
-    <section id="transport" className="scroll-mt-20 py-10 sm:py-14 bg-[#F6F3EA] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10">
+    <section id="transport" className="scroll-mt-20 py-7 sm:py-14 bg-[#F6F3EA] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div
@@ -32,7 +32,7 @@ export const TravelLogisticsAssistance: React.FC<TravelLogisticsAssistanceProps>
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl mb-7 sm:mb-9"
+          className="max-w-3xl mb-5 sm:mb-9"
         >
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider text-[#9E3D28] uppercase mb-2.5">
             <span className="w-5 h-px bg-[#D4AF37]" />
@@ -60,45 +60,45 @@ export const TravelLogisticsAssistance: React.FC<TravelLogisticsAssistanceProps>
         </motion.div>
 
         {/* 2 Focused Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {/* 1. Fleet & Bookings Card */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 relative overflow-hidden group hover:-translate-y-1"
+            className="rounded-2xl sm:rounded-3xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] p-4 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 relative overflow-hidden group hover:-translate-y-1"
           >
                         <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-11 h-11 rounded-xl bg-[#162E22] text-[#F5D77F] border border-[#D4AF37]/40 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                  <Bus className="w-6 h-6" />
+              <div className="flex items-center justify-between mb-3.5 sm:mb-6">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#162E22] text-[#F5D77F] border border-[#D4AF37]/40 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                  <Bus className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-[#162E22]/5 text-[#162E22] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/40">
+                <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#162E22]/5 text-[#162E22] text-[10px] sm:text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/40">
                   {kn ? 'ಸಾರಿಗೆ ಬಾಡಿಗೆ & ಟಿಕೆಟ್ ನೆರವು' : 'Fleets & Transit'}
                 </span>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-bold font-serif-editorial text-[#162E22] mb-2">
+              <h3 className="text-lg sm:text-xl font-bold font-serif-editorial text-[#162E22] mb-1.5 sm:mb-2">
                 {kn ? 'ವಾಹನ ಬಾಡಿಗೆ & ಟಿಕೆಟ್ ಬುಕಿಂಗ್ ನೆರವು' : 'Chauffeur Fleet & Ticket Assistance'}
               </h3>
-              <p className="text-xs text-[#252923]/75 leading-relaxed font-normal mb-4">
+              <p className="text-xs text-[#252923]/75 leading-relaxed font-normal mb-3.5 sm:mb-4">
                 {kn
                   ? 'ಸೆಡಾನ್, ಇನೋವಾ ಕ್ರಿಸ್ಟಾ, ೧೨ ರಿಂದ ೨೬ ಸೀಟುಗಳ ಟೆಂಪೋ ಟ್ರಾವೆಲರ್, ಮಿನಿ ಬಸ್ಸುಗಳು ಹಾಗೂ ರೈಲು/ಬಸ್ಸು ಟಿಕೆಟ್ ಕಾಯ್ದಿರಿಸುವಿಕೆಯ ವಿಶ್ವಾಸಾರ್ಹ ನೆರವು.'
                   : 'Well-maintained fleet for airport transfers, outstation pilgrimages, and family events, coupled with ticketing consultation.'}
               </p>
 
               {/* Fleet Spec Grid */}
-              <div className="grid grid-cols-2 gap-3 mb-8">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-4 sm:mb-8">
                 {[
                   { titleKn: 'ಇನೋವಾ ಕ್ರಿಸ್ಟಾ', titleEn: 'Innova Crysta', subKn: '೬-೭ ಸೀಟುಗಳು · ಕುಟುಂಬ ಸ್ನೇಹಿ', subEn: '6-7 Seater Luxury SUV' },
                   { titleKn: 'ಟೆಂಪೋ ಟ್ರಾವೆಲರ್', titleEn: 'Tempo Traveller', subKn: '೧೨-೨೬ ಸೀಟುಗಳು · ವಿಶಾಲ ಲಗೇಜ್', subEn: '12-26 Seater Group Van' },
                   { titleKn: 'ಲಕ್ಸುರಿ ಟೂರಿಸ್ಟ್ ಕೋಚ್', titleEn: 'Luxury Coaches', subKn: '೩೦-೫೦ ಸೀಟುಗಳು · ಎಸಿ ಪುಷ್-ಬ್ಯಾಕ್', subEn: '30-50 Seater Push-back' },
                   { titleKn: 'ರೈಲು & ಬಸ್ಸು ನೆರವು', titleEn: 'Train & Bus Guidance', subKn: 'ಸೀಟು ಮಾಹಿತಿ & ನಿಲ್ದಾಣ ಸಾರಿಗೆ', subEn: 'Route & Schedule Advisory' },
                 ].map((item, idx) => (
-                  <div key={idx} className="p-3.5 rounded-2xl bg-[#F6F3EA] border border-[#D4AF37]/25 space-y-1">
+                  <div key={idx} className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#F6F3EA] border border-[#D4AF37]/25 space-y-0.5 sm:space-y-1">
                     <div className="text-xs font-bold text-[#162E22]">{kn ? item.titleKn : item.titleEn}</div>
-                    <div className="text-[11px] text-[#252923]/65">{kn ? item.subKn : item.subEn}</div>
+                    <div className="text-[10px] sm:text-[11px] text-[#252923]/65 leading-tight">{kn ? item.subKn : item.subEn}</div>
                   </div>
                 ))}
               </div>
@@ -121,41 +121,41 @@ export const TravelLogisticsAssistance: React.FC<TravelLogisticsAssistanceProps>
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="scroll-mt-28 rounded-3xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] p-7 sm:p-9 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 relative overflow-hidden group hover:-translate-y-1"
+            className="scroll-mt-28 rounded-2xl sm:rounded-3xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] p-4 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 relative overflow-hidden group hover:-translate-y-1"
           >
                         <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-[#162E22] text-[#F5D77F] border border-[#D4AF37]/40 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                  <FileCheck className="w-6 h-6" />
+              <div className="flex items-center justify-between mb-3.5 sm:mb-6">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#162E22] text-[#F5D77F] border border-[#D4AF37]/40 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                  <FileCheck className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-[#162E22]/5 text-[#162E22] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/40">
+                <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#162E22]/5 text-[#162E22] text-[10px] sm:text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/40">
                   {kn ? 'ದಾಖಲೆ ಸಮಾಲೋಚನೆ' : 'Document Advisory'}
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold font-serif-editorial text-[#162E22] mb-3">
+              <h3 className="text-lg sm:text-xl font-bold font-serif-editorial text-[#162E22] mb-1.5 sm:mb-2">
                 {kn ? 'ಪ್ರವಾಸಿ ವೀಸಾ & ಪಾಸ್‌ಪೋರ್ಟ್ ನೆರವು' : 'Tourist Visa & Passport Consultation'}
               </h3>
-              <p className="text-sm text-[#252923]/75 leading-relaxed font-normal mb-5">
+              <p className="text-xs text-[#252923]/75 leading-relaxed font-normal mb-3 sm:mb-4">
                 {kn
                   ? 'ದುಬೈ, ಆಗ್ನೇಯ ಏಷ್ಯಾ ಮತ್ತು ಯೂರೋಪ್ ಪ್ರವಾಸಿ ವೀಸಾ ಅರ್ಜಿ ನೆರವು, ಪಾಸ್‌ಪೋರ್ಟ್ ಅರ್ಜಿ/ನವೀಕರಣ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಪ್ರವಾಸಿ ವಿಮೆ ಸಲಹೆ.'
                   : 'Professional consultation for tourist visas, fresh passport applications, renewals, and travel insurance orientation.'}
               </p>
 
               {/* Security Banner */}
-              <div className="p-4 rounded-2xl bg-[#FBF8F1] border border-[#D4AF37]/25 space-y-2 mb-6">
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#FBF8F1] border border-[#D4AF37]/25 space-y-1 sm:space-y-2 mb-3.5 sm:mb-6">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#9E3D28]">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
                   <span>{kn ? 'ಸಂಪೂರ್ಣ ಪಾರದರ್ಶಕತೆ & ಗೌಪ್ಯತೆ' : 'Privacy & Security Standards'}</span>
                 </div>
-                <p className="text-xs text-[#252923]/75 leading-relaxed font-normal">
+                <p className="text-[11px] sm:text-xs text-[#252923]/75 leading-relaxed font-normal">
                   {kn
                     ? 'ಸೂಕ್ಷ್ಮ ಗುರುತಿನ ದಾಖಲೆಗಳನ್ನು ಆನ್‌ಲೈನ್ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಪಡೆಯುವುದಿಲ್ಲ. ನಮ್ಮ ಪರಿಶೀಲಿಸಿದ ಅಧಿಕಾರಿಗಳು ನೇರವಾಗಿ ನಿಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕ ಸಾಧಿಸಿ ಅಧಿಕೃತ ಕಚೇರಿಗಳಲ್ಲಿ ಸಲ್ಲಿಸಲು ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಾರೆ.'
                     : 'We do not collect sensitive identity scans on public forms. Verified consultants guide you directly through official embassy and passport seva portals.'}
                 </p>
               </div>
 
-              <div className="space-y-2.5 mb-8">
+              <div className="space-y-1.5 sm:space-y-2.5 mb-5 sm:mb-8">
                 {[
                   kn ? 'ಇ-ವೀಸಾ (eVisa) ದಾಖಲೆಗಳ ಪೂರ್ವ ಪರಿಶೀಲನೆ' : 'eVisa documentation checklist pre-audits',
                   kn ? 'ಪಾಸ್‌ಪೋರ್ಟ್ ಸೇವಾ ಕೇಂದ್ರದ (PSK) ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನೆರವು' : 'Passport Seva Kendra (PSK) appointment assistance',
@@ -172,7 +172,7 @@ export const TravelLogisticsAssistance: React.FC<TravelLogisticsAssistanceProps>
             <button
               type="button"
               onClick={onOpenVisaPassport}
-              className="w-full py-4 px-6 min-h-[48px] rounded-xl bg-[#162E22] hover:bg-[#263F32] text-[#F5D77F] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-md active:scale-95 cursor-pointer border border-[#D4AF37]/60 hover:border-[#D4AF37] focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              className="w-full py-3 px-5 min-h-[42px] sm:min-h-[46px] rounded-xl bg-[#162E22] hover:bg-[#263F32] text-[#F5D77F] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-md active:scale-95 cursor-pointer border border-[#D4AF37]/60 hover:border-[#D4AF37] focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             >
               <span>{kn ? 'ವೀಸಾ / ಪಾಸ್‌ಪೋರ್ಟ್ ನೆರವು ವಿಚಾರಿಸಿ' : 'Request Visa & Passport Guidance'}</span>
               <ArrowRight className="w-4 h-4 text-[#F5D77F]" />

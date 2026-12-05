@@ -216,12 +216,22 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
     setPan({ x: 0, y: 0 });
   };
 
-  const tiers: { id: MapTier; num: string; labelEn: string; labelKn: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  const tiers: {
+    id: MapTier;
+    num: string;
+    labelEn: string;
+    labelKn: string;
+    shortEn: string;
+    shortKn: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     {
       id: 'karnataka',
       num: '01',
       labelEn: 'Karnataka Districts',
       labelKn: 'ಕರ್ನಾಟಕದ ಜಿಲ್ಲೆಗಳು',
+      shortEn: 'Karnataka',
+      shortKn: 'ಕರ್ನಾಟಕ',
       icon: Compass,
     },
     {
@@ -229,6 +239,8 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
       num: '02',
       labelEn: 'Incredible India',
       labelKn: 'ಭಾರತೀಯ ರಾಜ್ಯಗಳು',
+      shortEn: 'All India',
+      shortKn: 'ಭಾರತ',
       icon: MapPin,
     },
     {
@@ -236,6 +248,8 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
       num: '03',
       labelEn: 'Global Horizons',
       labelKn: 'ಅಂತಾರಾಷ್ಟ್ರೀಯ ದಿಗಂತ',
+      shortEn: 'Global',
+      shortKn: 'ವಿಶ್ವ',
       icon: Globe,
     },
   ];
@@ -290,7 +304,7 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
     <section
       id="travel-map"
       style={{ scrollMarginTop: '6rem' }}
-      className="py-16 sm:py-24 bg-[#07130C] relative overflow-hidden border-t border-b border-[#D4AF37]/25"
+      className="py-10 sm:py-20 bg-[#07130C] relative overflow-hidden border-t border-b border-[#D4AF37]/25"
       aria-labelledby="map-section-heading"
     >
       {/* Background Ambience & Grid */}
@@ -308,7 +322,7 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest text-[#F5D77F] uppercase mb-3">
             <span className="w-6 h-px bg-[#D4AF37]" />
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -350,8 +364,8 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
               : 'Interactive click-to-explore map: Click directly on any district in Karnataka, state in India, or country worldwide to review top places to visit and plan your customized journey.'}
           </p>
 
-          {/* Tier Switcher Segmented Control */}
-          <div className="inline-flex items-center p-1.5 rounded-full bg-[#0D1F15]/90 border border-[#D4AF37]/40 shadow-[0_12px_32px_rgba(0,0,0,0.5)] mt-6 max-w-full overflow-x-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none]">
+          {/* Tier Switcher Segmented Control — fits all 3 tiers on mobile without clipping */}
+          <div className="grid grid-cols-3 sm:inline-flex items-center p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-[#0D1F15]/90 border border-[#D4AF37]/40 shadow-[0_12px_32px_rgba(0,0,0,0.5)] mt-4 sm:mt-6 w-full sm:w-auto max-w-md sm:max-w-full mx-auto">
             {tiers.map((t) => {
               const active = activeTier === t.id;
               const Icon = t.icon;
@@ -360,7 +374,7 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
                   key={t.id}
                   type="button"
                   onClick={() => handleTierChange(t.id)}
-                  className={`relative px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center gap-2 whitespace-nowrap z-10 ${
+                  className={`relative px-2 sm:px-6 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap z-10 ${
                     active
                       ? 'text-[#07130C] font-bold shadow-md'
                       : 'text-[#F6F3EA]/80 hover:text-white hover:bg-white/5'
@@ -370,19 +384,20 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
                     <motion.div
                       layoutId="active-map-tier"
                       transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F5D77F] to-[#D4AF37] -z-10"
+                      className="absolute inset-0 rounded-xl sm:rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F5D77F] to-[#D4AF37] -z-10"
                     />
                   )}
                   <span
-                    className={`text-[10px] font-mono font-bold ${
+                    className={`text-[9px] sm:text-[10px] font-mono font-bold ${
                       active ? 'text-[#07130C]/80' : 'text-[#D4AF37]'
                     }`}
                   >
                     {t.num}
                   </span>
-                  <span>{isKn ? t.labelKn : t.labelEn}</span>
+                  <span className="sm:hidden">{isKn ? t.shortKn : t.shortEn}</span>
+                  <span className="hidden sm:inline">{isKn ? t.labelKn : t.labelEn}</span>
                   <Icon
-                    className={`w-3.5 h-3.5 ${
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
                       active ? 'text-[#07130C]' : 'text-[#D4AF37]/70'
                     }`}
                   />
@@ -393,10 +408,10 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
         </div>
 
         {/* Main Grid: Clean Vector Map Canvas (Left) + Rich Territory Dossier (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
           
           {/* LEFT COLUMN (7 COLS): Clean Vector Map & Quick Select */}
-          <div className="lg:col-span-7 bg-[#0D1F15]/85 backdrop-blur-xl rounded-3xl border border-[#D4AF37]/35 p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.65)] flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-[#0D1F15]/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-[#D4AF37]/35 p-3.5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.65)] flex flex-col justify-between">
             {/* Top Bar with Status & Live Hover Readout */}
             <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#F5D77F]">
@@ -591,39 +606,41 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
               </div>
             </div>
 
-            {/* Quick Select Destination Buttons */}
-            <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-2 items-center">
-              <span className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mr-1">
+            {/* Quick Select Destination Buttons — single scrollable strip on mobile, wrapped on desktop */}
+            <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-white/10">
+              <span className="text-[10px] sm:text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider block mb-2 sm:inline sm:mb-0 sm:mr-2">
                 {isKn ? 'ಜನಪ್ರಿಯ ತಾಣಗಳು:' : 'Popular Destinations:'}
               </span>
-              {currentPills.map((pill) => {
-                const isSelected =
-                  activeTier === 'karnataka'
-                    ? selectedDistrictId === pill.id
-                    : activeTier === 'india'
-                    ? selectedStateId === pill.id
-                    : selectedCountryId === pill.id;
+              <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 sm:gap-2 pb-1 sm:pb-0 [scrollbar-width:none] [-ms-overflow-style:none]">
+                {currentPills.map((pill) => {
+                  const isSelected =
+                    activeTier === 'karnataka'
+                      ? selectedDistrictId === pill.id
+                      : activeTier === 'india'
+                      ? selectedStateId === pill.id
+                      : selectedCountryId === pill.id;
 
-                return (
-                  <button
-                    key={pill.id}
-                    type="button"
-                    onClick={() => {
-                      if (activeTier === 'karnataka') setSelectedDistrictId(pill.id);
-                      else if (activeTier === 'india') setSelectedStateId(pill.id);
-                      else setSelectedCountryId(pill.id);
-                    }}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                      isSelected
-                        ? 'bg-[#D4AF37] text-[#07130C] font-bold shadow-md scale-105'
-                        : 'bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10'
-                    }`}
-                  >
-                    {isSelected && <Check className="w-3 h-3 text-[#07130C]" />}
-                    <span>{isKn ? pill.nameKn : pill.nameEn}</span>
-                  </button>
-                );
-              })}
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => {
+                        if (activeTier === 'karnataka') setSelectedDistrictId(pill.id);
+                        else if (activeTier === 'india') setSelectedStateId(pill.id);
+                        else setSelectedCountryId(pill.id);
+                      }}
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                        isSelected
+                          ? 'bg-[#D4AF37] text-[#07130C] font-bold shadow-md'
+                          : 'bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10'
+                      }`}
+                    >
+                      {isSelected && <Check className="w-3 h-3 text-[#07130C]" />}
+                      <span>{isKn ? pill.nameKn : pill.nameEn}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -636,11 +653,11 @@ export const InteractiveTravelMap: React.FC<InteractiveTravelMapProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.22 }}
-                className="bg-[#0D1F15] rounded-3xl border border-[#D4AF37]/45 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.7)] flex flex-col justify-between"
+                className="bg-[#0D1F15] rounded-2xl sm:rounded-3xl border border-[#D4AF37]/45 p-4 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.7)] flex flex-col justify-between"
               >
                 <div>
                   {/* Photo Card with Category Badge */}
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 border border-[#D4AF37]/30 shadow-inner group">
+                  <div className="relative aspect-[16/9] sm:aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden mb-3.5 sm:mb-5 border border-[#D4AF37]/30 shadow-inner group">
                     <img
                       src={activeDetail.image}
                       alt={isKn ? activeDetail.nameKn : activeDetail.nameEn}

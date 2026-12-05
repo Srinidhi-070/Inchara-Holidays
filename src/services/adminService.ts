@@ -79,7 +79,7 @@ export async function adminLogin(email: string, password?: string): Promise<{ su
 
   return {
     success: false,
-    error: 'Access restricted. Please enter the authorized owner email (incharaholidays@gmail.com).'
+    error: 'Access restricted. Only the verified owner email is authorized.'
   };
 }
 

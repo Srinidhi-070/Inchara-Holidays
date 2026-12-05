@@ -38,13 +38,13 @@ export function FloatingActions({ locale }: FloatingActionsProps) {
   return (
     <aside
       aria-label={isKn ? "ಮೇಲಕ್ಕೆ ಹೋಗುವ ಬಟನ್" : "Back to top controls"}
-      className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 pointer-events-auto"
+      className="fixed bottom-3.5 right-3.5 sm:bottom-7 sm:right-7 z-40 pointer-events-auto"
     >
       {/* Back to top circular luxury button with SVG progress ring */}
       <button
         type="button"
         onClick={scrollToTop}
-        className="relative w-12 h-12 rounded-full bg-[#0E2319]/95 hover:bg-[#163325] backdrop-blur-md flex items-center justify-center shadow-[0_8px_25px_rgba(0,0,0,0.55)] hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all duration-300 hover:scale-105 active:scale-95 border border-[#D4AF37]/50 hover:border-[#F5D77F] cursor-pointer group"
+        className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0E2319]/90 hover:bg-[#163325] backdrop-blur-md flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.45)] hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all duration-300 hover:scale-105 active:scale-95 border border-[#D4AF37]/50 hover:border-[#F5D77F] cursor-pointer group"
         aria-label={isKn ? "ಮೇಲಕ್ಕೆ ಸಾಗಿ" : "Scroll back to top"}
       >
         {/* SVG circular progress ring (precise 48x48 coordinate space, 0 clipping) */}

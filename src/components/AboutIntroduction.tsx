@@ -61,7 +61,7 @@ export function AboutIntroduction({ locale }: AboutIntroductionProps) {
   const c = copy[locale];
 
   return (
-    <section id="about" className="scroll-mt-24 py-10 sm:py-14 bg-[#F6F3EA] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10" aria-labelledby="about-title">
+    <section id="about" className="scroll-mt-24 py-7 sm:py-14 bg-[#F6F3EA] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10" aria-labelledby="about-title">
       {/* Subtle diamond background pattern */}
       <div 
         className="absolute inset-0 opacity-[0.035] pointer-events-none" 
@@ -73,10 +73,10 @@ export function AboutIntroduction({ locale }: AboutIntroductionProps) {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
           {/* Official Registered Emblem */}
-          <div className="flex justify-center mb-6">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1.5 shadow-md border border-[#D4AF37]/60 flex items-center justify-center hover:scale-105 transition-transform duration-300">
+          <div className="flex justify-center mb-3 sm:mb-6">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white p-1.5 shadow-md border border-[#D4AF37]/60 flex items-center justify-center hover:scale-105 transition-transform duration-300">
               <img
                 src="/images/brand/inchara_official_logo.png"
                 alt="Inchara Holidays Official Emblem"
@@ -89,15 +89,15 @@ export function AboutIntroduction({ locale }: AboutIntroductionProps) {
           </div>
 
           {/* Eyebrow matching Image 5 */}
-          <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-widest text-[#9E3D28] uppercase mb-3.5">
-            <span className="w-6 h-px bg-[#D4AF37]" />
+          <div className="inline-flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-sm font-bold tracking-widest text-[#9E3D28] uppercase mb-2 sm:mb-3.5">
+            <span className="w-4 sm:w-6 h-px bg-[#D4AF37]" />
             <span>✦</span>
             <span>{c.kicker}</span>
             <span>✦</span>
-            <span className="w-6 h-px bg-[#D4AF37]" />
+            <span className="w-4 sm:w-6 h-px bg-[#D4AF37]" />
           </div>
 
-          <h2 id="about-title" className={`text-xl sm:text-2xl lg:text-3xl font-serif-editorial font-bold text-[#162E22] tracking-tight leading-[1.16] mb-4 ${
+          <h2 id="about-title" className={`text-xl sm:text-2xl lg:text-3xl font-serif-editorial font-bold text-[#162E22] tracking-tight leading-[1.16] mb-2.5 sm:mb-4 ${
             locale === "kn" ? "font-kannada-serif" : ""
           }`}>
             {c.titleStart}
@@ -112,32 +112,34 @@ export function AboutIntroduction({ locale }: AboutIntroductionProps) {
         </div>
 
         {/* 3 Pillar Cards matching Image 5 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
           {c.pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={idx}
-                className="p-4 sm:p-5 rounded-2xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden"
+                className="p-3.5 sm:p-5 rounded-2xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div>
-                  <div className="w-8 h-8 rounded-lg bg-[#F6F3EA] border border-[#D4AF37]/40 text-[#9E3D28] flex items-center justify-center mb-3 group-hover:bg-[#162E22] group-hover:text-[#F5D77F] transition-colors shadow-xs">
-                    <Icon className="w-4 h-4 stroke-[2.2]" />
+                  <div className="flex items-center gap-2.5 md:block mb-1.5 sm:mb-2">
+                    <div className="w-8 h-8 rounded-lg bg-[#F6F3EA] border border-[#D4AF37]/40 text-[#9E3D28] flex items-center justify-center shrink-0 md:mb-3 group-hover:bg-[#162E22] group-hover:text-[#F5D77F] transition-colors shadow-xs">
+                      <Icon className="w-4 h-4 stroke-[2.2]" />
+                    </div>
+                    <h3 className={`text-sm sm:text-base font-serif-editorial font-bold text-[#162E22] group-hover:text-[#9E3D28] transition-colors ${
+                      locale === "kn" ? "font-kannada-serif" : ""
+                    }`}>
+                      {pillar.title}
+                    </h3>
                   </div>
-                  <h3 className={`text-base font-serif-editorial font-bold text-[#162E22] mb-1.5 group-hover:text-[#9E3D28] transition-colors ${
-                    locale === "kn" ? "font-kannada-serif" : ""
-                  }`}>
-                    {pillar.title}
-                  </h3>
                   <p className="text-xs text-[#252923]/75 leading-relaxed font-normal">
                     {pillar.desc}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#263F32]/8 flex items-center justify-between text-xs text-[#252923]/60 font-medium">
-                  <span className="text-[11px] uppercase tracking-wider font-semibold group-hover:text-[#162E22] transition-colors">
+                <div className="mt-3 sm:mt-5 pt-2 sm:pt-3 border-t border-[#263F32]/8 flex items-center justify-between text-xs text-[#252923]/60 font-medium">
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold group-hover:text-[#162E22] transition-colors">
                     {c.promise}
                   </span>
                   <span className="text-[#D4AF37] text-xs font-bold" aria-hidden="true">▲</span>

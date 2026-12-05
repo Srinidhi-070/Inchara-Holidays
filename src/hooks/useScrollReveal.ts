@@ -7,8 +7,19 @@ export function useScrollReveal() {
 
     elements.forEach((element) => {
       const delay = Number(element.dataset.delay ?? 0);
-      element.style.setProperty("--reveal-delay", `${Math.max(0, delay)}ms`);
+      element.style.setProperty("--reveal-delay", `${Math.max(0, Math.min(delay, 220))}ms`);
     });
+
+    const revealAllInOrAboveViewport = () => {
+      const cutoff = window.innerHeight + 360;
+      elements.forEach((element) => {
+        if (element.classList.contains("is-visible")) return;
+        const rect = element.getBoundingClientRect();
+        if (rect.top < cutoff) {
+          element.classList.add("is-visible");
+        }
+      });
+    };
 
     if (!("IntersectionObserver" in window)) {
       elements.forEach((element) => element.classList.add("is-visible"));
@@ -24,20 +35,23 @@ export function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.02, rootMargin: "300px 0px 300px 0px" },
+      { threshold: 0, rootMargin: "360px 0px 360px 0px" },
     );
 
+    revealAllInOrAboveViewport();
     elements.forEach((element) => {
-      const rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 300) {
-        element.classList.add("is-visible");
-      } else {
+      if (!element.classList.contains("is-visible")) {
         observer.observe(element);
       }
     });
 
+    window.addEventListener("scroll", revealAllInOrAboveViewport, { passive: true });
+    window.addEventListener("hashchange", revealAllInOrAboveViewport);
+
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", revealAllInOrAboveViewport);
+      window.removeEventListener("hashchange", revealAllInOrAboveViewport);
       document.documentElement.classList.remove("motion-ready");
     };
   }, []);

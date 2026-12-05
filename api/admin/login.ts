@@ -53,7 +53,7 @@ export default async function handler(req: any, res: any) {
 
     return res.status(401).json({
       success: false,
-      error: 'Access restricted. Please enter the authorized owner email (incharaholidays@gmail.com).'
+      error: 'Access restricted. Only the verified owner email is authorized.'
     });
   } catch (err: any) {
     return res.status(500).json({

@@ -229,8 +229,8 @@ export function Services({ locale, onEnquire }: Props) {
   return (
     <section className="services-section section scroll-mt-24" id="services" aria-labelledby="services-title">
       <div className="shell">
-        <div className="max-w-3xl mb-10 sm:mb-12" data-reveal="up">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#9E3D28] uppercase mb-2.5">
+        <div className="max-w-3xl mb-5 sm:mb-10" data-reveal="up">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-widest text-[#9E3D28] uppercase mb-2">
             <span className="w-5 h-px bg-[#D4AF37]" />
             <span>✦</span>
             <span>{String(c.servicesEyebrow)}</span>
@@ -254,21 +254,21 @@ export function Services({ locale, onEnquire }: Props) {
               </>
             )}
           </h2>
-          <p className="text-xs sm:text-sm text-[#252923]/75 leading-relaxed font-normal mt-2">{String(c.servicesBody)}</p>
+          <p className="text-xs sm:text-sm text-[#252923]/75 leading-relaxed font-normal mt-1.5 sm:mt-2">{String(c.servicesBody)}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 mt-4 sm:mt-7">
           {services.map((service, index) => (
             <article
-              className="rounded-3xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
+              className="rounded-2xl sm:rounded-3xl bg-white border border-[#263F32]/12 hover:border-[#D4AF37] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
               id={`service-card-${service.id}`}
               key={service.id}
               data-reveal="card"
-              data-delay={60 + (index % 3) * 80}
+              data-delay={40 + (index % 3) * 60}
             >
-              <div>
-                {/* Photo header on all cards for visual symmetry */}
-                <div className="relative h-36 sm:h-40 overflow-hidden bg-[#162E22]">
+              <div className="flex sm:block">
+                {/* Compact left square thumbnail on mobile, full cover banner on sm+ */}
+                <div className="relative w-24 sm:w-full min-h-[118px] sm:h-40 shrink-0 overflow-hidden bg-[#162E22]">
                   <img
                     src={serviceImages[service.id] || "/images/karnataka-heritage.jpg"}
                     alt={service.title[locale]}
@@ -279,13 +279,13 @@ export function Services({ locale, onEnquire }: Props) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
                   
-                  <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-full bg-[#162E22]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#F5D77F] text-xs font-bold flex items-center justify-center">
+                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-10 flex items-center gap-2">
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#162E22]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#F5D77F] text-[10px] sm:text-xs font-bold flex items-center justify-center">
                       {service.number}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-4 left-4 right-4 z-10 text-white flex items-center justify-between">
+                  <div className="hidden sm:flex absolute bottom-4 left-4 right-4 z-10 text-white items-center justify-between">
                     <span className="text-xs font-bold tracking-wider text-[#F5D77F] uppercase flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full">
                       <ServiceIcon id={service.id} className="w-3.5 h-3.5" />
                       <span>{service.shortTitle[locale]}</span>
@@ -293,30 +293,36 @@ export function Services({ locale, onEnquire }: Props) {
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-5">
-                  <h3 className={`text-base sm:text-lg font-bold font-serif-editorial text-[#162E22] mb-1.5 group-hover:text-[#9E3D28] transition-colors leading-snug ${
-                    locale === "kn" ? "font-kannada-serif" : ""
-                  }`}>
-                    {service.title[locale]}
-                  </h3>
-                  <p className="text-xs text-[#252923]/75 leading-relaxed mb-3 line-clamp-2">
-                    {service.description[locale]}
-                  </p>
-                  {/* Interactive Offering Chips with Spring Hover */}
-                  <div className="border-t border-[#263F32]/8 pt-3 space-y-2">
-                    <div className="text-[11px] font-bold text-[#162E22] uppercase tracking-wider">
+                <div className="p-3 sm:p-5 flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <div className="sm:hidden text-[9px] font-bold tracking-wider text-[#9E3D28] uppercase flex items-center gap-1 mb-0.5">
+                      <ServiceIcon id={service.id} className="w-3 h-3" />
+                      <span>{service.shortTitle[locale]}</span>
+                    </div>
+                    <h3 className={`text-sm sm:text-lg font-bold font-serif-editorial text-[#162E22] mb-1 sm:mb-1.5 group-hover:text-[#9E3D28] transition-colors leading-snug ${
+                      locale === "kn" ? "font-kannada-serif" : ""
+                    }`}>
+                      {service.title[locale]}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-[#252923]/75 leading-snug sm:leading-relaxed mb-2 sm:mb-3 line-clamp-2">
+                      {service.description[locale]}
+                    </p>
+                  </div>
+                  {/* Interactive Offering Chips */}
+                  <div className="border-t border-[#263F32]/8 pt-2 sm:pt-3 space-y-1.5 sm:space-y-2">
+                    <div className="hidden sm:block text-[11px] font-bold text-[#162E22] uppercase tracking-wider">
                       {locale === "kn" ? "ಲಭ್ಯವಿರುವ ಕೊಡುಗೆಗಳು:" : "Featured Offerings:"}
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5">
                       {service.features[locale].map((feature) => (
                         <button
                           key={feature}
                           type="button"
                           onClick={() => onEnquire(service.id)}
-                          className="px-2.5 py-1 rounded-lg bg-[#F6F3EA] hover:bg-[#D4AF37]/25 border border-[#263F32]/10 text-xs text-[#162E22] transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 group/chip"
+                          className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-[#F6F3EA] hover:bg-[#D4AF37]/25 border border-[#263F32]/10 text-[10px] sm:text-xs text-[#162E22] transition-all flex items-center gap-1 cursor-pointer active:scale-95 group/chip"
                           data-cursor="Explore"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] group-hover/chip:scale-125 transition-transform" />
+                          <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#D4AF37] group-hover/chip:scale-125 transition-transform" />
                           <span>{feature}</span>
                         </button>
                       ))}
@@ -325,9 +331,9 @@ export function Services({ locale, onEnquire }: Props) {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-7 pt-0 border-t border-transparent">
+              <div className="px-3 pb-3 pt-0 sm:p-6 sm:pt-0 border-t border-transparent">
                 <button
-                  className="w-full py-3 px-4 rounded-xl bg-[#F6F3EA] hover:bg-[#162E22] text-[#162E22] hover:text-[#F5D77F] text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer border border-[#263F32]/10 hover:border-[#D4AF37] active:scale-95 group/btn"
+                  className="w-full py-2 sm:py-3 px-3 sm:px-4 rounded-xl bg-[#F6F3EA] hover:bg-[#162E22] text-[#162E22] hover:text-[#F5D77F] text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-[#263F32]/10 hover:border-[#D4AF37] active:scale-95 group/btn"
                   type="button"
                   onClick={() => onEnquire(service.id)}
                   data-cursor="Open"
@@ -420,16 +426,16 @@ export function JourneyProcess({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-[#162E22] text-white relative overflow-hidden border-b border-[#D4AF37]/20" id="process" aria-labelledby="process-title">
+    <section className="py-8 sm:py-16 bg-[#162E22] text-white relative overflow-hidden border-b border-[#D4AF37]/20" id="process" aria-labelledby="process-title">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.08),transparent_60%)] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16" data-reveal="up">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest text-[#F5D77F] uppercase mb-3">
-            <span className="w-6 h-px bg-[#D4AF37]" />
+        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-14" data-reveal="up">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-sm font-bold tracking-widest text-[#F5D77F] uppercase mb-2 sm:mb-3">
+            <span className="w-5 sm:w-6 h-px bg-[#D4AF37]" />
             <span>✦</span>
             <span>{String(c.processEyebrow)}</span>
             <span>✦</span>
-            <span className="w-6 h-px bg-[#D4AF37]" />
+            <span className="w-5 sm:w-6 h-px bg-[#D4AF37]" />
           </div>
           <h2 id="process-title" className={`text-2xl sm:text-3xl lg:text-4xl font-serif-editorial font-bold text-[#F6F3EA] tracking-tight leading-[1.15] ${locale === "kn" ? "font-kannada-serif" : ""}`}>
             {locale === "kn" ? (
@@ -448,47 +454,47 @@ export function JourneyProcess({ locale }: { locale: Locale }) {
               </>
             )}
           </h2>
-          <p className="mt-4 text-xs sm:text-sm text-white/75 leading-relaxed max-w-xl mx-auto font-normal">
+          <p className="mt-2 sm:mt-4 text-xs sm:text-sm text-white/75 leading-relaxed max-w-xl mx-auto font-normal">
             {locale === "kn"
               ? "ನಿಮ್ಮ ಪ್ರಯಾಣದ ಪ್ರತಿಯೊಂದು ಹೆಜ್ಜೆಯಲ್ಲೂ ನಮ್ಮ ಮಾರ್ಗದರ್ಶನ, ಪರಿಶೀಲಿಸಿದ ವಾಹನಗಳು ಮತ್ತು ಅಪ್ಪಟ ಆತಿಥ್ಯದ ಜವಾಬ್ದಾರಿ ಇರುತ್ತದೆ."
               : "From quiet conversations to custom routes and complete on-ground guardianship, travel at ease without rushed checklists."}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
           {(c.process as string[][]).map(([title, body], index) => {
             const Icon = stepIcons[index] || Compass;
             return (
               <div
                 key={title}
                 data-reveal="up"
-                data-delay={index * 120}
-                className="relative rounded-3xl bg-[#1E3A2B]/80 backdrop-blur-md border border-[#D4AF37]/25 hover:border-[#D4AF37] p-5 sm:p-6 shadow-md hover:shadow-2xl transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden"
+                data-delay={index * 100}
+                className="relative rounded-2xl sm:rounded-3xl bg-[#1E3A2B]/80 backdrop-blur-md border border-[#D4AF37]/25 hover:border-[#D4AF37] p-4 sm:p-6 shadow-md hover:shadow-2xl transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-radial from-[#D4AF37]/10 to-transparent rounded-bl-full pointer-events-none" />
 
                 <div>
-                  <div className="flex items-center justify-between mb-8">
-                    <span className="font-serif-editorial text-2xl font-bold text-[#D4AF37] tracking-wider">
+                  <div className="flex items-center justify-between mb-3 sm:mb-7">
+                    <span className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#D4AF37] tracking-wider">
                       0{index + 1}
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#162E22] border border-[#D4AF37]/35 text-[#F5D77F] flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:border-[#D4AF37] transition-all">
-                      <Icon className="w-4.5 h-4.5" />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#162E22] border border-[#D4AF37]/35 text-[#F5D77F] flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:border-[#D4AF37] transition-all">
+                      <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                     </div>
                   </div>
 
-                  <h3 className={`text-xl sm:text-2xl font-bold font-serif-editorial text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors mb-3.5 ${
+                  <h3 className={`text-lg sm:text-2xl font-bold font-serif-editorial text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors mb-1.5 sm:mb-3.5 ${
                     locale === "kn" ? "font-kannada-serif" : ""
                   }`}>
                     {title}
                   </h3>
 
-                  <p className="text-sm text-white/75 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed font-normal">
                     {body}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-[#D4AF37]/15 flex items-center justify-between text-xs font-semibold text-[#F5D77F]/90 uppercase tracking-wider">
+                <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-[#D4AF37]/15 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-[#F5D77F]/90 uppercase tracking-wider">
                   <span>{stepTags[locale][index] || "Inchara Standard"}</span>
                   <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                 </div>

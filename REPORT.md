@@ -1786,6 +1786,37 @@ Under Section 22 and Section 31 of the Central Goods and Services Tax (CGST) Act
   * Any unapproved email address is actively rejected with: *"Access restricted. Please enter the authorized owner email (incharaholidays@gmail.com)."*
   * Updated `adminLogin` in `src/services/adminService.ts` and `api/admin/login.ts` to grant session tokens exclusively to verified owner email identities.
 
+---
+
+### Cycle 48: Site-Wide Mobile Space Optimization, Map Tab Clipping Fix & Scroll/UI Defect Remediation
+**Date**: December 5, 2026  
+**Status**: Completed, Multi-Viewport & Bilingual QA Verified (`360×800`, `390×844`, `768×1024`, `1440×900`)  
+
+#### 1. Defect Fixes Discovered During QA
+* **Map Tier Switcher Horizontal Clipping (`src/components/InteractiveTravelMap.tsx`)**: On `390×844` and `360×800` viewports, `03 Global Horizons` was clipped off the right edge because the 3 tier pills totaled ~508px inside a 358px container. Converted the mobile bar to a responsive 3-column grid (`grid-cols-3 sm:inline-flex`) with concise mobile labels (`Karnataka` / `All India` / `Global` and `ಕರ್ನಾಟಕ` / `ಭಾರತ` / `ವಿಶ್ವ`) so all 3 tiers fit simultaneously with zero clipping.
+* **Scroll-Reveal Lag / Invisible Blocks (`src/hooks/useScrollReveal.ts`)**: Added scroll and `hashchange` fallback checks plus a capped reveal stagger (`max 220ms`) and `threshold: 0` with `360px` vertical margin so elements jumped to directly never stay invisible.
+* **Skip-Link Bleed & Floating Button Clearance (`src/index.css`, `src/components/FloatingActions.tsx`)**: Updated `.skip-link` to remain invisible (`opacity: 0`, `pointer-events: none`, `transform: translateY(-220%)`) until `:focus-visible`, and slimmed the mobile Back-to-Top button (`w-10 h-10 bottom-3.5 right-3.5`) with extra footer clearance (`pb-20 sm:pb-8`).
+* **Owner Sign-In Input Exposure (`src/components/admin/AdminDashboard.tsx`, `src/services/adminService.ts`, `api/admin/login.ts`)**: Replaced hardcoded `incharaholidays@gmail.com` input placeholder and error hint text with generic verified-owner prompts so the portal login UI does not advertise the login address publicly.
+
+#### 2. Mobile Height & Layout Compression (Zero Content Loss)
+Measured on Standard Mobile (`390×844`): **Total document height reduced from `27,435px` (`32.5` screens) down to `16,162px` (`19.1` screens) — saving `11,273px` (~41%)** while keeping desktop/tablet multi-column grids unchanged and preserving 100% of business copy in English and Kannada:
+* **`Services` (`src/components/HomeSections.tsx`)**: Converted mobile service cards into compact horizontal split-row cards (`w-24` left thumbnail + right content/offering pills/CTA) — `2,940px` → `1,652px`.
+* **`DestinationDiscovery` (`src/components/DestinationDiscovery.tsx`)**: Converted mobile layout to a `grid-cols-2` mosaic (`Karnataka 01` spanning top 2 columns followed by `02 Kerala`, `03 Himachal`, `04 Rajasthan`, `05 Beyond India` in true numeric order via `order-` classes) — `1,620px` → `712px`.
+* **`PackagesSection` & `TravellerStories` (`src/components/PackagesSection.tsx`, `src/components/TravellerStories.tsx`, `src/index.css`)**: Added horizontal scroll-snap carousels on `< 640px` with next-card peek and swipe cues while keeping desktop/tablet grids untouched — `Packages` `3,232px` → `793px`, `TravellerStories` `1,195px` → `561px`.
+* **`GallerySection` (`src/components/GallerySection.tsx`)**: Switched mobile from 1-column stack to 2-column thumbnail grid (`grid-cols-2 lg:grid-cols-4`) and single-row horizontal category chips — `3,471px` → `1,161px`.
+* **`WhyUs` (`src/components/WhyUs.tsx`)**: Switched mobile pillars to a compact 2×3 grid (`grid-cols-2 lg:grid-cols-3`) — `1,588px` → `794px`.
+* **`AboutIntroduction`, `InstitutionalCorporateHighlight`, `TravelLogisticsAssistance`, `CateringShowcase`, `JourneyProcess`**: Tightened mobile spacing, aligned card padding parity across Educational/Corporate and Transport/Visa cards, and converted Catering highlights to a 2×2 mobile grid — `#about` `1,049px` → `817px`, `#education` `1,248px` → `1,016px`, `#transport` `1,429px` → `1,070px`, `#catering-showcase` `1,368px` → `831px`, `#process` `1,118px` → `832px`.
+* **`FaqSection` (`src/components/FaqSection.tsx`)**: Single-row scrollable filter bar on mobile + initial 4-FAQ mobile collapse with expandable `View All 12 Questions` toggle (`#faqs` `2,082px` → `1,323px`).
+* **`Footer` (`src/components/Footer.tsx`)**: Paired `SERVICES` and `EXPLORE DESTINATIONS` columns side-by-side (`grid-cols-2 md:contents`) on mobile — `1,321px` → `1,135px` (including extra bottom clearance for scroll-to-top button).
+
+#### 3. Verification Executed
+* `npx tsc --noEmit`: Passed with exit code 0 (0 errors).
+* `npm run build`: Passed cleanly in `960ms`.
+* Playwright Verification across `360×800` (Kannada `kn`), `390×844` (English `en`), `768×1024` (Tablet), and `1440×900` (Desktop): 0 console errors, 0 horizontal document overflow, responsive grids verified on all viewports.
+
+#### 4. Pending Owner Actions (External Accounts Only)
+* Set `GMAIL_USER` (`incharaholidays@gmail.com`) and 16-character `GMAIL_APP_PASSWORD` in Vercel Project Settings → Environment Variables and redeploy for customer/owner email delivery without a custom domain.
+
 
 
 

@@ -362,7 +362,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                   <input
                     type="email"
                     value={loginEmail}
-                    placeholder="incharaholidays@gmail.com"
+                    placeholder="Enter authorized owner email"
                     onChange={(e) => setLoginEmail(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#263F32]/20 text-sm text-[#162E22] focus:border-[#D4AF37] focus:outline-hidden"
                     required

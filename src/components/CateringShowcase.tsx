@@ -22,9 +22,9 @@ export const CateringShowcase: React.FC<CateringShowcaseProps> = ({
   const kn = language === 'kn';
 
   return (
-    <section id="catering-showcase" className="scroll-mt-24 py-10 sm:py-14 bg-[#FBF8F1] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10">
+    <section id="catering-showcase" className="scroll-mt-24 py-7 sm:py-14 bg-[#FBF8F1] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           {/* Left Column: Visual Showcase */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
@@ -34,12 +34,12 @@ export const CateringShowcase: React.FC<CateringShowcaseProps> = ({
             className="lg:col-span-5 relative"
           >
             {/* Layered Photo Card */}
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/50 group">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/50 group">
               <img
                 src="/images/pure_veg_travel_meal.jpg"
                 alt="100% Pure Vegetarian South Indian Feast"
                 loading="lazy"
-                className="w-full h-[340px] sm:h-[460px] lg:h-[500px] object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-[210px] sm:h-[420px] lg:h-[500px] object-cover group-hover:scale-105 transition-transform duration-700"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/images/south_indian_feast.jpg';
                 }}
@@ -76,7 +76,7 @@ export const CateringShowcase: React.FC<CateringShowcaseProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-6"
+            className="lg:col-span-7 space-y-3.5 sm:space-y-6"
           >
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider text-[#9E3D28] uppercase">
               <span className="w-5 h-px bg-[#D4AF37]" />
@@ -98,14 +98,14 @@ export const CateringShowcase: React.FC<CateringShowcaseProps> = ({
               )}
             </h2>
 
-            <p className="text-base sm:text-lg text-[#252923]/80 leading-relaxed font-normal">
+            <p className="text-xs sm:text-base lg:text-lg text-[#252923]/80 leading-relaxed font-normal">
               {kn
                 ? 'ಪ್ರವಾಸದ ನಿಜವಾದ ನೆಮ್ಮದಿ ಇರುವುದು ಆರೋಗ್ಯಕರ ಹಾಗೂ ಸದ್ಗುಣದ ಊಟದಲ್ಲಿ. ಇಂಚರ ಹಾಲಿಡೇಸ್ ಪ್ರವಾಸದ ಮಾರ್ಗಮಧ್ಯೆ ಬಾಳೆ ಎಲೆಯ ಪಂಕ್ತಿ ಭೋಜನ, ಮಲೆನಾಡಿನ ಅಕ್ಕಿರೊಟ್ಟಿ, ಸಾತ್ವಿಕ ಮತ್ತು ಜೈನ ಪದ್ಧತಿಯ ಈರುಳ್ಳಿ-ಬೆಳ್ಳುಳ್ಳಿ ರಹಿತ ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಆಹಾರವನ್ನು ನಿಗದಿತ ಸಮಯಕ್ಕೆ ತಲುಪಿಸುತ್ತದೆ.'
                 : 'Mindful travel is incomplete without pure, nourishing food. Whether stopping along Western Ghats highway passes or organizing a wedding banquet, our culinary team delivers warm, hygienic South and North Indian pure vegetarian feasts cooked in pure desi ghee.'}
             </p>
 
             {/* Feature Highlights Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
               {[
                 {
                   titleKn: 'ಪಂಕ್ತಿ ಸೇವೆ ಶಿಸ್ತು',
@@ -132,12 +132,12 @@ export const CateringShowcase: React.FC<CateringShowcaseProps> = ({
                   descEn: 'Akki Rotti, tender jackfruit delicacies, herbal tambuli, and artisanal filter coffee.',
                 },
               ].map((item, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-white border border-[#263F32]/10 space-y-1.5 shadow-xs">
-                  <div className="flex items-center gap-2">
-                    <LotusIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span className="text-sm font-bold text-[#162E22]">{kn ? item.titleKn : item.titleEn}</span>
+                <div key={idx} className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#263F32]/10 space-y-1 sm:space-y-1.5 shadow-xs">
+                  <div className="flex items-start sm:items-center gap-1.5 sm:gap-2">
+                    <LotusIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37] shrink-0 mt-0.5 sm:mt-0" />
+                    <span className="text-xs sm:text-sm font-bold text-[#162E22] leading-tight">{kn ? item.titleKn : item.titleEn}</span>
                   </div>
-                  <p className="text-xs text-[#252923]/70 leading-relaxed font-normal">
+                  <p className="text-[11px] sm:text-xs text-[#252923]/70 leading-snug sm:leading-relaxed font-normal line-clamp-3 sm:line-clamp-none">
                     {kn ? item.descKn : item.descEn}
                   </p>
                 </div>

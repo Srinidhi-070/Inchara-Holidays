@@ -34,8 +34,8 @@ export function Footer({
     : "Namaskara Inchara Holidays, I would like to plan a bespoke holiday tour with you.";
 
   return (
-    <footer className="footer bg-[#0a1810] text-[#fbf8f1] border-t border-[#d4af37]/20 pt-16 pb-8" id="footer">
-      <div className="shell grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10" data-reveal="up">
+    <footer className="footer bg-[#0a1810] text-[#fbf8f1] border-t border-[#d4af37]/20 pt-10 sm:pt-16 pb-20 sm:pb-8" id="footer">
+      <div className="shell grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-10 pb-8 sm:pb-12 border-b border-white/10" data-reveal="up">
         {/* Column 1: Brand & Mysore Office */}
         <div className="space-y-4">
           <a className="brand brand-light flex items-center gap-3" href="#top">
@@ -78,88 +78,91 @@ export function Footer({
           </div>
         </div>
 
-        {/* Column 2: 6 Services Directory */}
-        <div className="space-y-3">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-[#f5d77f]">
-            {isKn ? "ನಮ್ಮ ಸೇವೆಗಳು" : "SERVICES"}
-          </h2>
-          <ul className="space-y-2 text-xs text-white/75">
-            {services.map((service) => (
-              <li key={service.id}>
-                <button
-                  type="button"
-                  onClick={() => onEnquire(service.id)}
-                  className="hover:text-[#f5d77f] transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span className="text-[#D4AF37]/60">✦</span>
-                  <span>{service.title[locale]}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Columns 2 & 3 paired side-by-side on mobile, preserved as separate grid columns on md+ */}
+        <div className="grid grid-cols-2 gap-5 md:contents">
+          {/* Column 2: 6 Services Directory */}
+          <div className="space-y-2.5 sm:space-y-3">
+            <h2 className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#f5d77f]">
+              {isKn ? "ನಮ್ಮ ಸೇವೆಗಳು" : "SERVICES"}
+            </h2>
+            <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-white/75">
+              {services.map((service) => (
+                <li key={service.id}>
+                  <button
+                    type="button"
+                    onClick={() => onEnquire(service.id)}
+                    className="hover:text-[#f5d77f] transition-colors cursor-pointer text-left flex items-start gap-1.5"
+                  >
+                    <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                    <span>{service.title[locale]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Column 3: Explore Destinations */}
-        <div className="space-y-3">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-[#f5d77f]">
-            {isKn ? "ತಾಣಗಳ ಅನ್ವೇಷಣೆ" : "EXPLORE DESTINATIONS"}
-          </h2>
-          <ul className="space-y-2 text-xs text-white/75">
-            <li>
-              <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "ಕರ್ನಾಟಕ ಪರಂಪರೆ & ಮಲೆನಾಡು" : "Karnataka & Western Ghats"}</span>
-              </a>
-            </li>
-            <li>
-              <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "ಕೇರಳದ ಪ್ರಶಾಂತ ಹಿನ್ನೀರು" : "Kerala Houseboat Backwaters"}</span>
-              </a>
-            </li>
-            <li>
-              <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "ರಾಜಸ್ಥಾನ ಅರಮನೆಗಳ ಪಯಣ" : "Royal Rajasthan Desert Circuit"}</span>
-              </a>
-            </li>
-            <li>
-              <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "ಹಿಮಾಚಲ & ಕಾಶ್ಮೀರ ಕಣಿವೆ" : "Himachal & Kashmir Valleys"}</span>
-              </a>
-            </li>
-            <li>
-              <a href="#catering-showcase" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "೧೦೦% ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಆತಿಥ್ಯ" : "100% Pure Veg Pankti Seva"}</span>
-              </a>
-            </li>
-            <li>
-              <a href="#faqs" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೋತ್ತರಗಳು (FAQs)" : "Common Questions & FAQs"}</span>
-              </a>
-            </li>
-            <li>
-              <a href="#gallery" className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5">
-                <span className="text-[#D4AF37]/60">✦</span>
-                <span>{isKn ? "ಚಿತ್ರ ಗ್ಯಾಲರಿ" : "Visual Journey Gallery"}</span>
-              </a>
-            </li>
-            {onOpenGuides && (
+          {/* Column 3: Explore Destinations */}
+          <div className="space-y-2.5 sm:space-y-3">
+            <h2 className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#f5d77f]">
+              {isKn ? "ತಾಣಗಳ ಅನ್ವೇಷಣೆ" : "EXPLORE DESTINATIONS"}
+            </h2>
+            <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-white/75">
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenGuides}
-                  className="hover:text-[#f5d77f] transition-colors flex items-center gap-1.5 text-left cursor-pointer"
-                >
-                  <span className="text-[#D4AF37]/60">✦</span>
-                  <span>{isKn ? "ಸಾಂಸ್ಕೃತಿಕ ಶಿಷ್ಟಾಚಾರ ಮಾರ್ಗದರ್ಶಿ" : "Cultural Etiquette Guide"}</span>
-                </button>
+                <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "ಕರ್ನಾಟಕ ಪರಂಪರೆ & ಮಲೆನಾಡು" : "Karnataka & Western Ghats"}</span>
+                </a>
               </li>
-            )}
-          </ul>
+              <li>
+                <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "ಕೇರಳದ ಪ್ರಶಾಂತ ಹಿನ್ನೀರು" : "Kerala Houseboat Backwaters"}</span>
+                </a>
+              </li>
+              <li>
+                <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "ರಾಜಸ್ಥಾನ ಅರಮನೆಗಳ ಪಯಣ" : "Royal Rajasthan Desert Circuit"}</span>
+                </a>
+              </li>
+              <li>
+                <a href="#destinations" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "ಹಿಮಾಚಲ & ಕಾಶ್ಮೀರ ಕಣಿವೆ" : "Himachal & Kashmir Valleys"}</span>
+                </a>
+              </li>
+              <li>
+                <a href="#catering-showcase" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "೧೦೦% ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಆತಿಥ್ಯ" : "100% Pure Veg Pankti Seva"}</span>
+                </a>
+              </li>
+              <li>
+                <a href="#faqs" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೋತ್ತರಗಳು (FAQs)" : "Common Questions & FAQs"}</span>
+                </a>
+              </li>
+              <li>
+                <a href="#gallery" className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5">
+                  <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                  <span>{isKn ? "ಚಿತ್ರ ಗ್ಯಾಲರಿ" : "Visual Journey Gallery"}</span>
+                </a>
+              </li>
+              {onOpenGuides && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenGuides}
+                    className="hover:text-[#f5d77f] transition-colors flex items-start gap-1.5 text-left cursor-pointer"
+                  >
+                    <span className="text-[#D4AF37]/60 shrink-0">✦</span>
+                    <span>{isKn ? "ಸಾಂಸ್ಕೃತಿಕ ಶಿಷ್ಟಾಚಾರ ಮಾರ್ಗದರ್ಶಿ" : "Cultural Etiquette Guide"}</span>
+                  </button>
+                </li>
+              )}
+            </ul>
+          </div>
         </div>
 
         {/* Column 4: Contact & Staff Access */}

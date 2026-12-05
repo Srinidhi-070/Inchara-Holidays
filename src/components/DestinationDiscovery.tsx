@@ -81,12 +81,12 @@ export function DestinationDiscovery({
   };
 
   return (
-    <section id="destinations" className="scroll-mt-24 py-10 sm:py-14 bg-[#FBF8F1] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10" aria-labelledby="dest-title">
+    <section id="destinations" className="scroll-mt-24 py-7 sm:py-14 bg-[#FBF8F1] bg-kolam-subtle relative overflow-hidden border-b border-[#263F32]/10" aria-labelledby="dest-title">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6 mb-5 sm:mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#9E3D28] uppercase mb-2.5">
+            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-widest text-[#9E3D28] uppercase mb-2">
               <span className="w-5 h-px bg-[#D4AF37]" />
               <span>✦</span>
               <span>{isKn ? "ತಾಣಗಳ ಅನ್ವೇಷಣೆ" : "DESTINATION DISCOVERY"}</span>
@@ -103,7 +103,7 @@ export function DestinationDiscovery({
               </em>
             </h2>
 
-            <p className="mt-3.5 text-xs sm:text-sm text-[#252923]/75 leading-relaxed font-normal">
+            <p className="mt-2 sm:mt-3.5 text-xs sm:text-sm text-[#252923]/75 leading-relaxed font-normal">
               {isKn
                 ? "ದಕ್ಷಿಣ ಭಾರತದ ನಮ್ಮ ನೆಲೆಯಿಂದ ಪ್ರಪಂಚದ ವಿವಿಧ ಮೂಲೆಗಳವರೆಗೆ, ಪ್ರತಿಯೊಂದು ಮಾರ್ಗವನ್ನೂ ನೀವು ಅನುಭವಿಸುವ ಭಾವನೆಗಳ ಆಧಾರದ ಮೇಲೆ ರೂಪಿಸಲಾಗಿದೆ."
                 : "From our home in South India to places across the world, every route is chosen for what it lets you feel—not how much it lets you tick off."}
@@ -111,11 +111,11 @@ export function DestinationDiscovery({
           </div>
 
           {/* Top Right Editorial Quick Links */}
-          <div className="flex items-center gap-3 sm:gap-4 text-xs font-bold tracking-wider uppercase text-[#162E22]/80 self-start lg:self-end">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#162E22]/80 self-start lg:self-end flex-wrap">
             <button
               type="button"
               onClick={() => setActiveFilter(activeFilter === "domestic" ? "all" : "domestic")}
-              className={`inline-flex items-center gap-1 py-1.5 transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 py-1 whitespace-nowrap transition-colors cursor-pointer ${
                 activeFilter === "domestic" ? "text-[#9E3D28] underline underline-offset-4 font-bold" : "hover:text-[#162E22]"
               }`}
             >
@@ -126,7 +126,7 @@ export function DestinationDiscovery({
             <button
               type="button"
               onClick={() => setActiveFilter(activeFilter === "international" ? "all" : "international")}
-              className={`inline-flex items-center gap-1 py-1.5 transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 py-1 whitespace-nowrap transition-colors cursor-pointer ${
                 activeFilter === "international" ? "text-[#9E3D28] underline underline-offset-4 font-bold" : "hover:text-[#162E22]"
               }`}
             >
@@ -136,12 +136,12 @@ export function DestinationDiscovery({
           </div>
         </div>
 
-        {/* 5-Tile Editorial Mosaic Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:h-[480px]">
-          {/* Tile 1: Lead Tile (Karnataka) - Spans 2 Rows on Left */}
+        {/* 5-Tile Editorial Mosaic Grid: Karnataka span-2 + 2x2 grid on mobile, 3-col bento on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6 lg:h-[480px]">
+          {/* Tile 1: Lead Tile (Karnataka) - Spans 2 cols on mobile, 2 rows on Left for desktop */}
           <div
             onClick={() => handleTileClick(tiles[0])}
-            className={`group relative rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 lg:row-span-2 min-h-[280px] lg:min-h-full ${
+            className={`order-1 col-span-2 lg:col-span-1 group relative rounded-2xl sm:rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 lg:row-span-2 h-[165px] sm:h-[220px] lg:h-auto lg:min-h-full ${
               activeFilter === "international" ? "opacity-35 scale-[0.99]" : "opacity-100"
             }`}
           >
@@ -154,21 +154,21 @@ export function DestinationDiscovery({
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A1810]/95 via-[#0A1810]/40 to-transparent pointer-events-none" />
 
             {/* Top Right Circular Explore Badge */}
-            <div className="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
-              <Compass className="w-4 h-4" />
+            <div className="absolute top-3 right-3 sm:top-5 sm:right-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
 
             {/* Bottom Content */}
-            <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
-              <span className="text-[#F5D77F] text-xs font-bold tracking-widest uppercase block mb-1">
+            <div className="absolute bottom-3.5 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white space-y-0.5 sm:space-y-1.5">
+              <span className="text-[#F5D77F] text-[10px] sm:text-xs font-bold tracking-widest uppercase block mb-0.5 sm:mb-1">
                 {tiles[0].num} / {isKn ? "ಅನ್ವೇಷಿಸಿ" : "EXPLORE"}
               </span>
-              <h3 className={`text-2xl sm:text-3xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors leading-tight ${
+              <h3 className={`text-xl sm:text-3xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors leading-tight ${
                 isKn ? "font-kannada-serif" : ""
               }`}>
                 {tiles[0].name}
               </h3>
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-normal">
+              <p className="text-[11px] sm:text-sm text-white/85 leading-snug sm:leading-relaxed font-normal">
                 {tiles[0].desc}
               </p>
             </div>
@@ -177,7 +177,7 @@ export function DestinationDiscovery({
           {/* Tile 2: Kerala (Middle Top) */}
           <div
             onClick={() => handleTileClick(tiles[1])}
-            className={`group relative rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 min-h-[190px] lg:min-h-0 ${
+            className={`order-2 group relative rounded-2xl sm:rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 h-[145px] sm:h-[200px] lg:h-auto lg:min-h-0 ${
               activeFilter === "international" ? "opacity-35 scale-[0.99]" : "opacity-100"
             }`}
           >
@@ -189,29 +189,29 @@ export function DestinationDiscovery({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A1810]/95 via-[#0A1810]/40 to-transparent pointer-events-none" />
 
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
-              <ArrowUpRight className="w-4 h-4" />
+            <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
 
-            <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-              <span className="text-[#F5D77F] text-xs font-bold tracking-widest uppercase block mb-0.5">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 text-white space-y-0.5 sm:space-y-1">
+              <span className="text-[#F5D77F] text-[9px] sm:text-xs font-bold tracking-widest uppercase block">
                 {tiles[1].num} / {isKn ? "ಅನ್ವೇಷಿಸಿ" : "EXPLORE"}
               </span>
-              <h3 className={`text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
+              <h3 className={`text-base sm:text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
                 isKn ? "font-kannada-serif" : ""
               }`}>
                 {tiles[1].name}
               </h3>
-              <p className="text-xs text-white/85 line-clamp-1 font-normal">
+              <p className="text-[10px] sm:text-xs text-white/85 line-clamp-1 font-normal">
                 {tiles[1].desc}
               </p>
             </div>
           </div>
 
-          {/* Tile 4: Rajasthan (Right Top) */}
+          {/* Tile 4: Rajasthan (Right Top on desktop, 4th on mobile) */}
           <div
             onClick={() => handleTileClick(tiles[3])}
-            className={`group relative rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 min-h-[250px] lg:min-h-0 ${
+            className={`order-4 lg:order-3 group relative rounded-2xl sm:rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 h-[145px] sm:h-[200px] lg:h-auto lg:min-h-0 ${
               activeFilter === "international" ? "opacity-35 scale-[0.99]" : "opacity-100"
             }`}
           >
@@ -223,29 +223,29 @@ export function DestinationDiscovery({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A1810]/95 via-[#0A1810]/40 to-transparent pointer-events-none" />
 
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#162E22]/85 backdrop-blur-md border border-[#D4AF37]/50 text-[#F5D77F] flex items-center justify-center shadow-md group-hover:bg-[#D4AF37] group-hover:text-[#162E22] group-hover:scale-110 transition-all duration-300">
-              <Compass className="w-4 h-4" />
+            <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#162E22]/85 backdrop-blur-md border border-[#D4AF37]/50 text-[#F5D77F] flex items-center justify-center shadow-md group-hover:bg-[#D4AF37] group-hover:text-[#162E22] group-hover:scale-110 transition-all duration-300">
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
 
-            <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-              <span className="text-[#F5D77F] text-xs font-bold tracking-widest uppercase block mb-0.5">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 text-white space-y-0.5 sm:space-y-1">
+              <span className="text-[#F5D77F] text-[9px] sm:text-xs font-bold tracking-widest uppercase block">
                 {tiles[3].num} / {isKn ? "ಅನ್ವೇಷಿಸಿ" : "EXPLORE"}
               </span>
-              <h3 className={`text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
+              <h3 className={`text-base sm:text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
                 isKn ? "font-kannada-serif" : ""
               }`}>
                 {tiles[3].name}
               </h3>
-              <p className="text-xs text-white/85 line-clamp-1 font-normal">
+              <p className="text-[10px] sm:text-xs text-white/85 line-clamp-1 font-normal">
                 {tiles[3].desc}
               </p>
             </div>
           </div>
 
-          {/* Tile 3: Himachal (Middle Bottom) */}
+          {/* Tile 3: Himachal (Middle Bottom on desktop, 3rd on mobile) */}
           <div
             onClick={() => handleTileClick(tiles[2])}
-            className={`group relative rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 min-h-[250px] lg:min-h-0 ${
+            className={`order-3 lg:order-4 group relative rounded-2xl sm:rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 h-[145px] sm:h-[200px] lg:h-auto lg:min-h-0 ${
               activeFilter === "international" ? "opacity-35 scale-[0.99]" : "opacity-100"
             }`}
           >
@@ -257,20 +257,20 @@ export function DestinationDiscovery({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A1810]/95 via-[#0A1810]/40 to-transparent pointer-events-none" />
 
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
-              <ArrowUpRight className="w-4 h-4" />
+            <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
 
-            <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-              <span className="text-[#F5D77F] text-xs font-bold tracking-widest uppercase block mb-0.5">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 text-white space-y-0.5 sm:space-y-1">
+              <span className="text-[#F5D77F] text-[9px] sm:text-xs font-bold tracking-widest uppercase block">
                 {tiles[2].num} / {isKn ? "ಅನ್ವೇಷಿಸಿ" : "EXPLORE"}
               </span>
-              <h3 className={`text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
+              <h3 className={`text-base sm:text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
                 isKn ? "font-kannada-serif" : ""
               }`}>
                 {tiles[2].name}
               </h3>
-              <p className="text-xs text-white/85 line-clamp-1 font-normal">
+              <p className="text-[10px] sm:text-xs text-white/85 line-clamp-1 font-normal">
                 {tiles[2].desc}
               </p>
             </div>
@@ -279,7 +279,7 @@ export function DestinationDiscovery({
           {/* Tile 5: Beyond India (Right Bottom) */}
           <div
             onClick={() => handleTileClick(tiles[4])}
-            className={`group relative rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 min-h-[250px] lg:min-h-0 ${
+            className={`order-5 group relative rounded-2xl sm:rounded-[28px] overflow-hidden cursor-pointer border border-[#162E22]/10 hover:border-[#D4AF37] shadow-[0_10px_30px_rgba(22,46,34,0.08)] hover:shadow-[0_20px_50px_rgba(22,46,34,0.2)] transition-all duration-500 h-[145px] sm:h-[200px] lg:h-auto lg:min-h-0 ${
               activeFilter === "domestic" ? "opacity-35 scale-[0.99]" : "opacity-100"
             }`}
           >
@@ -291,20 +291,20 @@ export function DestinationDiscovery({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A1810]/95 via-[#0A1810]/40 to-transparent pointer-events-none" />
 
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
-              <Compass className="w-4 h-4" />
+            <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white/90 flex items-center justify-center shadow-md group-hover:bg-[#162E22] group-hover:text-[#F5D77F] group-hover:border-[#D4AF37]/60 group-hover:scale-110 transition-all duration-300">
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
 
-            <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-              <span className="text-[#F5D77F] text-xs font-bold tracking-widest uppercase block mb-0.5">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 text-white space-y-0.5 sm:space-y-1">
+              <span className="text-[#F5D77F] text-[9px] sm:text-xs font-bold tracking-widest uppercase block">
                 {tiles[4].num} / {isKn ? "ಅನ್ವೇಷಿಸಿ" : "EXPLORE"}
               </span>
-              <h3 className={`text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
+              <h3 className={`text-base sm:text-2xl font-serif-editorial font-bold text-[#F6F3EA] group-hover:text-[#F5D77F] transition-colors ${
                 isKn ? "font-kannada-serif" : ""
               }`}>
                 {tiles[4].name}
               </h3>
-              <p className="text-xs text-white/85 line-clamp-1 font-normal">
+              <p className="text-[10px] sm:text-xs text-white/85 line-clamp-1 font-normal">
                 {tiles[4].desc}
               </p>
             </div>
