@@ -56,6 +56,7 @@ import {
   ChevronDown,
   MessageCircle,
   Eye,
+  EyeOff,
   SlidersHorizontal,
   ToggleLeft,
   ToggleRight,
@@ -85,8 +86,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(isAdminAuthenticated());
   const [currentUser, setCurrentUser] = useState<AdminUser | null>(getCurrentAdminUser());
 
-  // Login form state — blank by default; owner enters official email
+  // Login form state — blank by default; owner enters official credentials
   const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
@@ -180,12 +183,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
     setLoginError(null);
     setLoginLoading(true);
 
-    const result = await adminLogin(loginEmail);
+    const result = await adminLogin(loginEmail, loginPassword);
     setLoginLoading(false);
 
     if (result.success && result.user) {
       setIsAuthenticated(true);
       setCurrentUser(result.user);
+      setLoginPassword('');
       loadDashboardData();
     } else {
       setLoginError(result.error || 'Login failed.');
@@ -197,6 +201,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
     adminLogout();
     setIsAuthenticated(false);
     setCurrentUser(null);
+    setLoginPassword('');
   };
 
   // Open detail drawer for inquiry
@@ -356,17 +361,45 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
 
               <form onSubmit={handleLoginSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#162E22] uppercase tracking-wider mb-1">
+                  <label htmlFor="admin-owner-email" className="block text-xs font-bold text-[#162E22] uppercase tracking-wider mb-1">
                     Owner Email
                   </label>
                   <input
+                    id="admin-owner-email"
                     type="email"
+                    autoComplete="email"
                     value={loginEmail}
                     placeholder="Enter authorized owner email"
                     onChange={(e) => setLoginEmail(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#263F32]/20 text-sm text-[#162E22] focus:border-[#D4AF37] focus:outline-hidden"
                     required
                   />
+                </div>
+
+                <div>
+                  <label htmlFor="admin-owner-password" className="block text-xs font-bold text-[#162E22] uppercase tracking-wider mb-1">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="admin-owner-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      value={loginPassword}
+                      placeholder="Enter owner password"
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[#263F32]/20 text-sm text-[#162E22] focus:border-[#D4AF37] focus:outline-hidden"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#252923]/60 hover:text-[#162E22] transition-colors cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
 
                 {loginError && (

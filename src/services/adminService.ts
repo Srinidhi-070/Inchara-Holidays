@@ -37,50 +37,49 @@ export function isAdminAuthenticated(): boolean {
   return Boolean(getAdminToken() && getCurrentAdminUser());
 }
 
-export async function adminLogin(email: string, password?: string): Promise<{ success: boolean; user?: AdminUser; error?: string }> {
+export async function adminLogin(email: string, password: string): Promise<{ success: boolean; user?: AdminUser; error?: string }> {
   const cleanEmail = email.toLowerCase().trim();
+  if (!cleanEmail || !password) {
+    return {
+      success: false,
+      error: 'Please enter both owner email and password.',
+    };
+  }
 
   try {
-    // 1. Try serverless login endpoint
     const res = await fetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: cleanEmail, password }),
     });
 
-    if (res.ok) {
-      const data = await res.json();
-      if (data.token && data.user) {
-        sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
-        sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.user));
-        return { success: true, user: data.user };
-      }
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return {
+        success: false,
+        error: 'Authentication server returned an unexpected response.',
+      };
     }
-  } catch (err) {
-    console.info('[AdminAuth] Serverless login unavailable, checking verified client credentials:', err);
-  }
 
-  // 2. Client verification for authorized owner email
-  if (
-    cleanEmail === 'incharaholidays@gmail.com' ||
-    cleanEmail === 'admin@incharaholidays.com' ||
-    cleanEmail === 'ravindra@incharaholidays.com'
-  ) {
-    const user: AdminUser = {
-      id: 'usr_lead_admin',
-      email: cleanEmail,
-      fullName: 'Ravindra S (Owner & Lead Curator)',
-      role: 'super_admin',
+    const data = await res.json();
+
+    if (res.ok && data?.success && data?.token && data?.user) {
+      sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+      sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.user));
+      return { success: true, user: data.user };
+    }
+
+    return {
+      success: false,
+      error: data?.error || 'Invalid email or password.',
     };
-    sessionStorage.setItem(ADMIN_TOKEN_KEY, `local_auth_${Date.now()}`);
-    sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify(user));
-    return { success: true, user };
+  } catch (err) {
+    console.error('[AdminAuth] Authentication request failed:', err);
+    return {
+      success: false,
+      error: 'Unable to reach the authentication server. Please try again.',
+    };
   }
-
-  return {
-    success: false,
-    error: 'Access restricted. Only the verified owner email is authorized.'
-  };
 }
 
 export function adminLogout(): void {
@@ -408,9 +407,11 @@ export function saveLocalNotificationLog(log: NotificationLog): void {
 export async function fetchNotificationLogs(limit = 50): Promise<NotificationLog[]> {
   try {
     const token = getAdminToken();
+    if (!token) return getLocalNotificationLogs();
+
     const res = await fetch(`/api/admin/notifications?limit=${limit}`, {
       headers: {
-        'Authorization': `Bearer ${token || 'anonymous'}`,
+        'Authorization': `Bearer ${token}`,
       },
     });
 
@@ -433,11 +434,15 @@ export async function fetchNotificationLogs(limit = 50): Promise<NotificationLog
 export async function retryNotificationJob(logId: string): Promise<{ success: boolean; log?: NotificationLog; error?: string }> {
   try {
     const token = getAdminToken();
+    if (!token) {
+      return { success: false, error: 'Owner authentication session required.' };
+    }
+
     const res = await fetch('/api/admin/notifications', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token || 'anonymous'}`,
+        'Authorization': `Bearer ${token}`,
       },
       body: JSON.stringify({ logId }),
     });

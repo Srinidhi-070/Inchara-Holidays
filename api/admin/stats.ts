@@ -7,6 +7,7 @@
 import { getSupabase, isSupabaseConfigured } from '../_shared/supabase.js';
 import { InquiryRecord } from '../_shared/types.js';
 import { getMemoryInquiries } from '../_shared/store.js';
+import { verifyAdminRequest } from '../_shared/auth.js';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -15,8 +16,8 @@ export default async function handler(req: any, res: any) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const authHeader = req.headers['authorization'];
-  if (!authHeader) {
+  const auth = await verifyAdminRequest(req);
+  if (!auth.valid) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 

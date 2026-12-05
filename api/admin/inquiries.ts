@@ -7,6 +7,7 @@
 import { getSupabase, isSupabaseConfigured } from '../_shared/supabase.js';
 import { InquiryRecord, InquiryStatus } from '../_shared/types.js';
 import { getMemoryInquiries, updateMemoryInquiry } from '../_shared/store.js';
+import { verifyAdminRequest } from '../_shared/auth.js';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -15,10 +16,10 @@ export default async function handler(req: any, res: any) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  // Basic authorization check
-  const authHeader = req.headers['authorization'];
-  if (!authHeader) {
-    return res.status(401).json({ success: false, error: 'Unauthorized. Staff token required.' });
+  // Cryptographic token / Supabase JWT verification
+  const auth = await verifyAdminRequest(req);
+  if (!auth.valid) {
+    return res.status(401).json({ success: false, error: 'Unauthorized. Valid owner session token required.' });
   }
 
   const supabase = getSupabase();

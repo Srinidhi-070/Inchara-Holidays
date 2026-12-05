@@ -1817,6 +1817,33 @@ Measured on Standard Mobile (`390×844`): **Total document height reduced from `
 #### 4. Pending Owner Actions (External Accounts Only)
 * Set `GMAIL_USER` (`incharaholidays@gmail.com`) and 16-character `GMAIL_APP_PASSWORD` in Vercel Project Settings → Environment Variables and redeploy for customer/owner email delivery without a custom domain.
 
+---
+
+### Cycle 49: Restore Password Authentication & Cryptographic Session Protection for Admin Portal
+**Date**: December 5, 2026  
+**Status**: Completed, Security Hardened, Verified Locally & via Playwright E2E  
+
+#### 1. Security & Authentication Architecture Restored
+* **Admin Sign-In UI (`src/components/admin/AdminDashboard.tsx`)**:
+  * Restored the required **Password** input field (`#admin-owner-password`) alongside **Owner Email** (`#admin-owner-email`) with generic placeholders (`Enter authorized owner email` / `Enter owner password`) and a Show/Hide toggle button (`Eye` / `EyeOff`).
+  * Kept the previously removed bottom credential hint card (`Owner Access: ...`) hidden so no login credentials are ever exposed in the UI.
+* **Client Auth Layer (`src/services/adminService.ts`)**:
+  * Enforced strict email + password submission to `POST /api/admin/login` with zero hardcoded fallback passwords in the client bundle (`dist/`).
+  * Fixed HTTP `401` / `400` / `503` error propagation so failed server login attempts can never bypass server verification, and stopped sending `'Bearer anonymous'` fallback headers to notification APIs.
+* **Server Auth & Token Verification (`api/_shared/auth.ts`, `api/admin/login.ts`, `api/admin/inquiries.ts`, `api/admin/stats.ts`, `api/admin/notifications.ts`)**:
+  * Engineered `api/_shared/auth.ts` with Web Crypto constant-time SHA-256 password verification (`verifyPasswordSafe`), stateless per-request Supabase Auth verification (`authenticateWithSupabasePassword`), and HMAC-SHA256 signed 24-hour owner tokens (`ih_...`).
+  * Protected `/api/admin/inquiries`, `/api/admin/stats`, and `/api/admin/notifications` with `verifyAdminRequest(req)` validating both signed HMAC tokens and Supabase Auth JWTs instead of trusting arbitrary `Authorization` strings.
+  * Updated `.env.example` to remove old default password literals and updated `vite.config.ts` dev middleware (`/api/admin/notifications`, `/api/health`, `DELETE` request body parsing).
+
+#### 2. Verification Results
+* **`npx tsc --noEmit`**: Passed (`0` errors).
+* **`npm run build`**: Built cleanly in `673ms`; verified `dist/` contains zero hardcoded passwords.
+* **API Integration Test (`npx tsx`)**: Verified `400` on missing password, `401` on invalid password, `200` + signed `ih_...` token on valid `ADMIN_PASSWORD`, `401` on forged `Bearer anonymous` token at `/api/admin/stats`, and `200` with the signed token.
+* **Playwright E2E Verification (`390×844`)**: Verified rendered Owner Email + Password + Show/Hide toggle (`type="password"` → `type="text"`), zero leaked credential hints, rejected invalid password (`401`), accepted verified login (`ih_...` token saved to `sessionStorage`), and cleared session on Sign Out.
+
+#### 3. Required Owner Setup to Log In Live
+* Set a strong private **`ADMIN_PASSWORD`** (and optionally `ADMIN_TOKEN_SECRET`) in Vercel → Project Settings → Environment Variables and redeploy, **or** register the owner account (`incharaholidays@gmail.com`) in Supabase → Authentication → Users.
+
 
 
 

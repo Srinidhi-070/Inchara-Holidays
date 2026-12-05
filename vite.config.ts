@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -25,12 +26,14 @@ function apiDevMiddleware(): Plugin {
           else if (pathname === '/api/admin/login') modulePath = './api/admin/login.ts';
           else if (pathname === '/api/admin/inquiries') modulePath = './api/admin/inquiries.ts';
           else if (pathname === '/api/admin/stats') modulePath = './api/admin/stats.ts';
+          else if (pathname === '/api/admin/notifications') modulePath = './api/admin/notifications.ts';
           else if (pathname === '/api/services') modulePath = './api/services.ts';
+          else if (pathname === '/api/health') modulePath = './api/health.ts';
           else return next();
 
-          // Collect body for POST/PATCH/PUT requests
+          // Collect body for POST/PATCH/PUT/DELETE requests
           let body: any = null;
-          if (['POST', 'PATCH', 'PUT'].includes(req.method || '')) {
+          if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method || '')) {
             const chunks: any[] = [];
             for await (const chunk of req) {
               chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);

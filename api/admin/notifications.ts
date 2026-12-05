@@ -6,6 +6,7 @@
  */
 
 import { getNotificationLogs, retryNotification } from '../_shared/notifications.js';
+import { verifyAdminRequest } from '../_shared/auth.js';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -14,10 +15,10 @@ export default async function handler(req: any, res: any) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  // Basic authorization check
-  const authHeader = req.headers['authorization'];
-  if (!authHeader) {
-    return res.status(401).json({ success: false, error: 'Unauthorized. Staff token required.' });
+  // Cryptographic token / Supabase JWT verification
+  const auth = await verifyAdminRequest(req);
+  if (!auth.valid) {
+    return res.status(401).json({ success: false, error: 'Unauthorized. Valid owner session token required.' });
   }
 
   // 1. GET: Retrieve notification logs
