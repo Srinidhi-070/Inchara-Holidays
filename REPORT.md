@@ -1843,6 +1843,7 @@ Measured on Standard Mobile (`390×844`): **Total document height reduced from `
 
 #### 3. Required Owner Setup to Log In Live
 * Set a strong private **`ADMIN_PASSWORD`** (and optionally `ADMIN_TOKEN_SECRET`) in Vercel → Project Settings → Environment Variables and redeploy, **or** register the owner account (`incharaholidays@gmail.com`) in Supabase → Authentication → Users.
+* Updated `api/admin/login.ts` unconfigured response (`503`) so internal environment variable names and provider setup hints (`Vercel` / `Supabase Auth` / `ADMIN_PASSWORD`) are never surfaced in the public sign-in modal.
 
 
 

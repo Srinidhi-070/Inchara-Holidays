@@ -79,8 +79,7 @@ export default async function handler(req: any, res: any) {
     if (!sbAuth.hasAnyAuthUsers) {
       return res.status(503).json({
         success: false,
-        error:
-          'Owner password is not configured on the server. Set ADMIN_PASSWORD in Vercel Environment Variables (or create your owner user in Supabase Auth) and redeploy.',
+        error: 'Owner password authentication is awaiting server setup. Please contact the administrator.',
       });
     }
 
